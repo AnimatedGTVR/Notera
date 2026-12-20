@@ -3075,8 +3075,8 @@ muse::async::Promise<muse::io::path_t> NotationCommandController::selectStyleFil
 {
     muse::io::path_t dir = configuration()->userStylesPath();
     std::string filterName = forLoad
-                             ? muse::trc("notation", "MuseScore style files")
-                             : muse::trc("notation", "MuseScore style file");
+                             ? muse::trc("notation", "Notera style files")
+                             : muse::trc("notation", "Notera style file");
     std::vector<std::string> filter = { filterName + " (*.mss)" };
     return forLoad
            ? interactive()->selectOpeningFile(muse::trc("notation", "Load style"), dir, filter)
@@ -3100,7 +3100,7 @@ muse::Ret NotationCommandController::loadStyle()
         if (!notationStyle()->loadStyle(path, false)) {
             auto promise = interactive()->warning(
                 muse::trc("notation",
-                          "Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly."),
+                          "Since this style file is from a different version of Notera, your score is not guaranteed to display correctly."),
                 muse::trc("notation", "Click OK to load anyway."), { IInteractive::Button::Ok, IInteractive::Button::Cancel },
                 IInteractive::Button::Ok);
 
@@ -3764,7 +3764,7 @@ muse::Ret NotationCommandController::checkForScoreCorruptions()
     } else {
         std::string title = muse::mtrc("project", "File “%1” is corrupted").arg(fileName).toStdString();
         IInteractive::Text text;
-        text.text = muse::trc("project", "This file contains errors that could cause MuseScore Studio to malfunction. "
+        text.text = muse::trc("project", "This file contains errors that could cause Notera to malfunction. "
                                          "Please fix those at the earliest, to prevent crashes and further corruptions.");
         text.detailedText = ret.text();
 

@@ -25,7 +25,7 @@ set -o pipefail
 HERE="$(dirname ${BASH_SOURCE[0]})"
 SCORES_DIR="$HERE/scores"
 OUTPUT_DIR="./vtest_pngs"
-MSCORE_BIN=build.debug/install/bin/mscore
+MSCORE_BIN=build.debug/install/bin/notera
 DPI=180
 
 while [[ "$#" -gt 0 ]]; do

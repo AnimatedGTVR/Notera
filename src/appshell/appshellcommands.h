@@ -66,10 +66,17 @@ struct FullScreenCommand {
     cprop_decl availabilities = Availability::UI;
 };
 
+struct DownloadScoreCommand {
+    cprop_decl id = Command("command://app/download-score");
+    cprop_decl title = MnemonicString("action", "&Download from MuseScore.com…");
+    cprop_decl description = TranslatableString("action", "Download a score from MuseScore.com");
+    cprop_decl availabilities = Availability::UI;
+};
+
 struct AboutMuseScoreCommand {
     cprop_decl id = Command("command://app/about-musescore");
-    cprop_decl title = MnemonicString("action", "&About MuseScore Studio…");
-    cprop_decl description = TranslatableString("action", "About MuseScore Studio");
+    cprop_decl title = MnemonicString("action", "&About Notera…");
+    cprop_decl description = TranslatableString("action", "About Notera");
     cprop_decl availabilities = Availability::Internal;
 };
 

@@ -194,6 +194,7 @@ MenuItem* AppMenuModel::makeFileMenu()
     MenuItemList fileItems {
         makeMenuItem(NewCommand::id),
         makeMenuItem(OpenCommand::id),
+        makeMenuItem(DownloadScoreCommand::id),
         makeMenu(TranslatableString("appshell/menu/file", "Open &recent"), recentSubMenuItems, "menu-file-open", openRecentEnabled),
         makeMenuItem(CloseCommand::id),
         makeSeparator(),

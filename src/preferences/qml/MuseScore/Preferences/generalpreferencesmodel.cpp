@@ -245,7 +245,7 @@ void GeneralPreferencesModel::setStartupScorePath(const QString& scorePath)
 
 QStringList GeneralPreferencesModel::scorePathFilter() const
 {
-    return { muse::qtrc("preferences", "MuseScore file") + " (*.mscz)",
+    return { muse::qtrc("preferences", "Notera file") + " (*.mscz)",
              muse::qtrc("preferences", "All") + " (*)" };
 }
 

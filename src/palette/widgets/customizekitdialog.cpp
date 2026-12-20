@@ -608,7 +608,7 @@ void CustomizeKitDialog::updateExample()
 
 void CustomizeKitDialog::load()
 {
-    std::vector<std::string> filter = { muse::trc("palette", "MuseScore drumset file") + " (*.drm)" };
+    std::vector<std::string> filter = { muse::trc("palette", "Notera drumset file") + " (*.drm)" };
     muse::io::path_t dir = notationConfiguration()->userStylesPath();
     interactive()->selectOpeningFile(muse::trc("palette", "Load drumset"), dir, filter)
     .onResolve(this, [this](const muse::io::path_t& fname) {
@@ -623,7 +623,7 @@ void CustomizeKitDialog::load()
 
         interactive()->warning(
             muse::trc("palette", "Drumset file too old"),
-            muse::trc("palette", "MuseScore Studio may not be able to load this drumset file."), {
+            muse::trc("palette", "Notera may not be able to load this drumset file."), {
             muse::IInteractive::Button::Cancel,
             muse::IInteractive::Button::Ignore
         }, muse::IInteractive::Button::Cancel)
@@ -686,7 +686,7 @@ void CustomizeKitDialog::loadDrumset(const muse::io::path_t& fname)
 
 void CustomizeKitDialog::save()
 {
-    std::vector<std::string> filter = { muse::trc("palette", "MuseScore drumset file") + " (*.drm)" };
+    std::vector<std::string> filter = { muse::trc("palette", "Notera drumset file") + " (*.drm)" };
     muse::io::path_t dir = notationConfiguration()->userStylesPath();
     interactive()->selectSavingFile(muse::trc("palette", "Save drumset"), dir, filter)
     .onResolve(this, [this](const muse::io::path_t& fname) {

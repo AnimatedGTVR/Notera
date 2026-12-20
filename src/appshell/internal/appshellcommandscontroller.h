@@ -124,6 +124,7 @@ private:
     muse::Ret openAboutDialog();
     muse::Ret openAboutQtDialog();
     muse::Ret openAboutMusicXMLDialog();
+    muse::Ret openDownloadDialog();
 
     muse::Ret openOnlineHandbookPage();
     muse::Ret openAskForHelpPage();

@@ -1509,8 +1509,8 @@ Promise<RetVal<muse::io::path_t> > SaveProjectScenario::askLocalPath(INotationPr
     muse::io::path_t defaultPath = configuration()->defaultSavingFilePath(project, filenameAddition);
 
     std::vector<std::string> filter {
-        muse::trc("project", "MuseScore file") + " (*.mscz)",
-        muse::trc("project", "Uncompressed MuseScore folder [experimental]")
+        muse::trc("project", "Notera file") + " (*.mscz)",
+        muse::trc("project", "Uncompressed Notera folder [experimental]")
 #ifdef Q_OS_MAC
         + " (*)"
 #else

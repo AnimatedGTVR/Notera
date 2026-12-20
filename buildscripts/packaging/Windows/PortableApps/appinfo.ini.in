@@ -1,15 +1,15 @@
 [Format]
 Type=PortableApps.comFormat
-Version=3.7 # Version of the PortableApps format, not of MuseScore
+Version=3.7 # Version of the PortableApps format, not of Notera
 
 [Details]
-Name=MuseScore Portable
-AppId=MuseScorePortable
+Name=Notera Portable
+AppId=NoteraPortable
 Publisher=MuseScore Limited and Others
 Homepage=PortableApps.com/MuseScorePortable
 Donate=musescore.org/donate
 Category=Music & Video
-Description=MuseScore Portable is the free MuseScore Studio music composition & notation program packaged with a PortableApps.com Launcher as a portable app.
+Description=Notera Portable is the free Notera music composition & notation program packaged with a PortableApps.com Launcher as a portable app.
 Language=Multilingual
 
 [License]
@@ -24,7 +24,7 @@ DisplayVersion=@MUSE_APP_VERSION@
 
 [Control]
 Icons=1
-Start=MuseScorePortable.exe
+Start=NoteraPortable.exe
 
 [Associations]
 FileTypes=mscz, mscx, mscs

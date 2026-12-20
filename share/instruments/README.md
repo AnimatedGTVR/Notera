@@ -33,13 +33,13 @@ or download it in a variety of formats (Excel, ODS, CSV, etc.).
 After you make changes to any of the spreadsheet sheets, run the Python script
 [`update_instruments_xml.py`] to update the following files in the repository:
 
-- [`instruments.xml`] - Used by MuseScore Studio to load most instrument data.
+- [`instruments.xml`] - Used by Notera to load most instrument data.
 
 - [`instrumentsxml.h`] - A fake header file used to generate translatable
     strings (see also `tools/translations/run_lupdate.sh`).
 
 - [`src/engraving/dom/drumset.cpp`][`drumset.cpp`] - A C++ source file that
-  contains the standard drumset used to initialize MuseScore Studio's MIDI and
+  contains the standard drumset used to initialize Notera's MIDI and
   playback systems at startup, prior to `instruments.xml` being loaded.
 
 [`update_instruments_xml.py`]: update_instruments_xml.py

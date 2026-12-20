@@ -212,9 +212,9 @@ case $TARGET in
         cd $install_dir
 
         ln -sf . usr # we installed into the root of our AppImage but some tools expect a "usr" subdirectory
-        mscore="mscore${MUSE_APP_INSTALL_SUFFIX}"
-        desktop="org.musescore.MuseScore${MUSE_APP_INSTALL_SUFFIX}.desktop"
-        icon="${mscore}.png"
+        notera="notera${MUSE_APP_INSTALL_SUFFIX}"
+        desktop="org.notera.Notera${MUSE_APP_INSTALL_SUFFIX}.desktop"
+        icon="${notera}.png"
         mani="install_manifest.txt"
         cp "share/applications/${desktop}" "${desktop}"
         cp "share/icons/hicolor/128x128/apps/${icon}" "${icon}"
@@ -236,9 +236,9 @@ case $TARGET in
         cd $install_dir
 
         ln -sf . usr # we installed into the root of our AppImage but some tools expect a "usr" subdirectory
-        mscore="mscore${MUSE_APP_INSTALL_SUFFIX}"
-        desktop="org.musescore.MuseScore${MUSE_APP_INSTALL_SUFFIX}.desktop"
-        icon="${mscore}.png"
+        notera="notera${MUSE_APP_INSTALL_SUFFIX}"
+        desktop="org.notera.Notera${MUSE_APP_INSTALL_SUFFIX}.desktop"
+        icon="${notera}.png"
         mani="install_manifest.txt"
         cp "share/applications/${desktop}" "${desktop}"
         cp "share/icons/hicolor/128x128/apps/${icon}" "${icon}"

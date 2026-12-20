@@ -22,7 +22,7 @@
 # Setup main application
 ###########################################
 
-set(EXECUTABLE_NAME mscore)
+set(EXECUTABLE_NAME notera)
 
 ###########################################
 # Platform specific
@@ -76,7 +76,7 @@ elseif(OS_IS_MAC)
 
 elseif(OS_IS_WASM)
 
-    set(EXECUTABLE_NAME MuseScoreStudio)
+    set(EXECUTABLE_NAME Notera)
 
 elseif(OS_IS_FBSD)
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L /usr/local/lib -lasound -lpthread")
@@ -231,7 +231,7 @@ if (CC_IS_EMCC)
     set(APP_SRC ${APP_SRC} webapi_export.cpp)
 endif()
 
-qt_add_executable(MuseScoreStudio
+qt_add_executable(Notera
     WIN32 MACOSX_BUNDLE
     ${APP_RCC_SOURCES}
     ${MSCORE_APPEND_SRC}
@@ -242,31 +242,31 @@ qt_add_executable(MuseScoreStudio
 # Setting target properties
 ###########################################
 
-set_target_properties(MuseScoreStudio PROPERTIES OUTPUT_NAME ${EXECUTABLE_NAME})
+set_target_properties(Notera PROPERTIES OUTPUT_NAME ${EXECUTABLE_NAME})
 
 if (MUSE_ENABLE_UNIT_TESTS_CODE_COVERAGE)
     set(COVERAGE_FLAGS -fprofile-arcs -ftest-coverage --coverage)
     set(COVERAGE_LINK_FLAGS --coverage)
-    target_compile_options(MuseScoreStudio PRIVATE ${COVERAGE_FLAGS})
-    target_link_options(MuseScoreStudio PRIVATE ${COVERAGE_LINK_FLAGS})
+    target_compile_options(Notera PRIVATE ${COVERAGE_FLAGS})
+    target_link_options(Notera PRIVATE ${COVERAGE_LINK_FLAGS})
 endif()
 
 if (OS_IS_MAC)
     include(${PROJECT_SOURCE_DIR}/share/icons/SetupIconComposerIcon.cmake)
-    target_setup_iconcomposer_icon(MuseScoreStudio "${PROJECT_SOURCE_DIR}/share/icons/AppIcon/AppIcon.icon")
+    target_setup_iconcomposer_icon(Notera "${PROJECT_SOURCE_DIR}/share/icons/AppIcon/AppIcon.icon")
 
-    set_target_properties(MuseScoreStudio PROPERTIES
+    set_target_properties(Notera PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST ${PROJECT_SOURCE_DIR}/buildscripts/packaging/macOS/Info.plist.in
         XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER ${MACOSX_BUNDLE_GUI_IDENTIFIER}
     )
 
     # Embed the update helper so codesign --deep signs it with the bundle.
     if (TARGET museupdater)
-        add_dependencies(MuseScoreStudio museupdater)
-        add_custom_command(TARGET MuseScoreStudio POST_BUILD
+        add_dependencies(Notera museupdater)
+        add_custom_command(TARGET Notera POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy
                 $<TARGET_FILE:museupdater>
-                $<TARGET_BUNDLE_DIR:MuseScoreStudio>/Contents/MacOS/museupdater
+                $<TARGET_BUNDLE_DIR:Notera>/Contents/MacOS/museupdater
             COMMENT "Embedding update helper (museupdater) into the app bundle"
             VERBATIM
         )
@@ -275,21 +275,21 @@ endif (OS_IS_MAC)
 
 if (CC_IS_MINGW)
     if (CMAKE_BUILD_TYPE MATCHES "DEBUG")
-        set_target_properties(MuseScoreStudio PROPERTIES LINK_FLAGS "-mwindows -mconsole")
+        set_target_properties(Notera PROPERTIES LINK_FLAGS "-mwindows -mconsole")
     else (CMAKE_BUILD_TYPE MATCHES "DEBUG")
-        set_target_properties(MuseScoreStudio PROPERTIES LINK_FLAGS "-Wl,-S -mwindows")
+        set_target_properties(Notera PROPERTIES LINK_FLAGS "-Wl,-S -mwindows")
     endif (CMAKE_BUILD_TYPE MATCHES "DEBUG")
 endif(CC_IS_MINGW)
 
 if (CC_IS_MSVC)
-    target_link_options(MuseScoreStudio PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
+    target_link_options(Notera PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
 endif(CC_IS_MSVC)
 
 ###########################################
 # Includes
 ###########################################
 
-target_include_directories(MuseScoreStudio PRIVATE
+target_include_directories(Notera PRIVATE
     ${PROJECT_BINARY_DIR}
     ${CMAKE_CURRENT_BINARY_DIR}
 
@@ -310,14 +310,14 @@ target_include_directories(MuseScoreStudio PRIVATE
 # Link
 ###########################################
 
-target_link_libraries(MuseScoreStudio PRIVATE ${LINK_LIB} ${COVERAGE_LINK_FLAGS})
+target_link_libraries(Notera PRIVATE ${LINK_LIB} ${COVERAGE_LINK_FLAGS})
 
 if (CC_IS_EMCC)
     include(exported_functions.cmake)
-    target_link_options(MuseScoreStudio PRIVATE ${EMCC_LINKER_FLAGS})
-    target_link_options(MuseScoreStudio PRIVATE ${EXPORTED_FUNCTIONS})
+    target_link_options(Notera PRIVATE ${EMCC_LINKER_FLAGS})
+    target_link_options(Notera PRIVATE ${EXPORTED_FUNCTIONS})
     # Used by the js api (src/web/appjs/distr), not exported by default since Emscripten 4
-    set_target_properties(MuseScoreStudio PROPERTIES QT_WASM_EXTRA_EXPORTED_METHODS "ccall,HEAPU8")
+    set_target_properties(Notera PROPERTIES QT_WASM_EXTRA_EXPORTED_METHODS "ccall,HEAPU8")
 endif()
 
 
@@ -325,7 +325,7 @@ endif()
 # INSTALL
 ###########################################
 
-install(TARGETS MuseScoreStudio
+install(TARGETS Notera
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION bin
 )
@@ -363,7 +363,7 @@ if (OS_IS_WIN)
     if (MUE_RUN_WINDEPLOYQT)
         set(deploy_tool_options_arg "--plugindir bin --qmldir ${PROJECT_SOURCE_DIR} --no-compiler-runtime")
         qt_generate_deploy_qml_app_script(
-            TARGET MuseScoreStudio
+            TARGET Notera
             OUTPUT_SCRIPT deploy_script
             NO_UNSUPPORTED_PLATFORM_ERROR
             DEPLOY_TOOL_OPTIONS ${deploy_tool_options_arg}
@@ -376,17 +376,17 @@ if (OS_IS_WIN)
 # Linux
 ###########################################
 elseif(OS_IS_LIN)
-    # Install mscore executable (package maintainers may add "MuseScore" and/or "musescore" aliases that symlink to mscore)
-    install(CODE "message(STATUS \"Creating symlink \$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX} -> ${CMAKE_INSTALL_PREFIX}/bin/mscore${MUSE_APP_INSTALL_SUFFIX}\")
-                  execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink \"${CMAKE_INSTALL_PREFIX}/bin/mscore${MUSE_APP_INSTALL_SUFFIX}\" \"\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX}\")")
+    # Install executable (package maintainers may add "MuseScore" and/or "musescore" aliases that symlink to it)
+    install(CODE "message(STATUS \"Creating symlink \$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX} -> ${CMAKE_INSTALL_PREFIX}/bin/${EXECUTABLE_NAME}${MUSE_APP_INSTALL_SUFFIX}\")
+                  execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink \"${CMAKE_INSTALL_PREFIX}/bin/${EXECUTABLE_NAME}${MUSE_APP_INSTALL_SUFFIX}\" \"\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX}\")")
 
 ###########################################
 # FreeBSD
 ###########################################
 elseif(OS_IS_FBSD)
-    # Install mscore executable (package maintainers may add "MuseScore" and/or "musescore" aliases that symlink to mscore)
-    install(CODE "message(STATUS \"Creating symlink \$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX} -> ${CMAKE_INSTALL_PREFIX}/bin/mscore${MUSE_APP_INSTALL_SUFFIX}\")
-                  execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink \"${CMAKE_INSTALL_PREFIX}/bin/mscore${MUSE_APP_INSTALL_SUFFIX}\" \"${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX}\")")
+    # Install executable (package maintainers may add "MuseScore" and/or "musescore" aliases that symlink to it)
+    install(CODE "message(STATUS \"Creating symlink \$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX} -> ${CMAKE_INSTALL_PREFIX}/bin/${EXECUTABLE_NAME}${MUSE_APP_INSTALL_SUFFIX}\")
+                  execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink \"${CMAKE_INSTALL_PREFIX}/bin/${EXECUTABLE_NAME}${MUSE_APP_INSTALL_SUFFIX}\" \"${CMAKE_INSTALL_PREFIX}/bin/musescore${MUSE_APP_INSTALL_SUFFIX}\")")
 
 ###########################################
 # macOS
@@ -429,7 +429,7 @@ elseif(OS_IS_MAC)
     )
 
     qt_generate_deploy_qml_app_script(
-        TARGET MuseScoreStudio
+        TARGET Notera
         OUTPUT_SCRIPT deploy_script
         MACOS_BUNDLE_POST_BUILD
     )
@@ -440,7 +440,7 @@ elseif(OS_IS_MAC)
 elseif(OS_IS_WASM)
 
     add_custom_command(
-        TARGET MuseScoreStudio
+        TARGET Notera
         POST_BUILD
         COMMAND node ${PROJECT_SOURCE_DIR}/src/web/appjs/install.js ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
@@ -463,7 +463,7 @@ if (MSVC)
         set(CONFIG_STR "$(Configuration)")
 
         add_custom_command(
-            TARGET MuseScoreStudio POST_BUILD
+            TARGET Notera POST_BUILD
             COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE=${CONFIG_STR} -P cmake_install.cmake
             WORKING_DIRECTORY ${PROJECT_BINARY_DIR}
             VERBATIM
@@ -474,12 +474,12 @@ if (MSVC)
     set(CMAKE_SKIP_INSTALL_ALL_DEPENDENCY true)
     set(CMAKE_SKIP_PACKAGE_ALL_DEPENDENCY true)
 
-    # Set the startup project to "MuseScoreStudio".
-    set_property(DIRECTORY "${PROJECT_SOURCE_DIR}" PROPERTY VS_STARTUP_PROJECT MuseScoreStudio)
+    # Set the startup project to "Notera".
+    set_property(DIRECTORY "${PROJECT_SOURCE_DIR}" PROPERTY VS_STARTUP_PROJECT Notera)
 
-    # Set the debugging properties for the "MuseScoreStudio" project.
+    # Set the debugging properties for the "Notera" project.
     file(TO_NATIVE_PATH "${CMAKE_INSTALL_PREFIX}/bin" VS_DEBUGGER_WORKING_DIRECTORY)
-    set_target_properties(MuseScoreStudio PROPERTIES VS_DEBUGGER_COMMAND "${VS_DEBUGGER_WORKING_DIRECTORY}\\${EXECUTABLE_NAME}${CMAKE_EXECUTABLE_SUFFIX}")
-    set_target_properties(MuseScoreStudio PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${VS_DEBUGGER_WORKING_DIRECTORY}")
-    set_target_properties(MuseScoreStudio PROPERTIES VS_DEBUGGER_COMMAND_ARGUMENTS "--debug")
+    set_target_properties(Notera PROPERTIES VS_DEBUGGER_COMMAND "${VS_DEBUGGER_WORKING_DIRECTORY}\\${EXECUTABLE_NAME}${CMAKE_EXECUTABLE_SUFFIX}")
+    set_target_properties(Notera PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${VS_DEBUGGER_WORKING_DIRECTORY}")
+    set_target_properties(Notera PROPERTIES VS_DEBUGGER_COMMAND_ARGUMENTS "--debug")
 endif (MSVC)

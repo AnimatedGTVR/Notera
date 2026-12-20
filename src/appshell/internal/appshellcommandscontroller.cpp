@@ -63,6 +63,7 @@ void AppshellCommandsController::init()
     cd->onRequest<AboutMuseScoreCommand>(this, [this]() { return openAboutDialog(); });
     cd->onRequest<AboutQtCommand>(this, [this]() { return openAboutQtDialog(); });
     cd->onRequest<AboutMusicXmlCommand>(this, [this]() { return openAboutMusicXMLDialog(); });
+    cd->onRequest<DownloadScoreCommand>(this, [this]() { return openDownloadDialog(); });
     cd->onRequest<OnlineHandbookCommand>(this, [this]() { return openOnlineHandbookPage(); });
     cd->onRequest<AskHelpCommand>(this, [this]() { return openAskForHelpPage(); });
     cd->onRequest<AccessibilityStatementCommand>(this, [this]() { return openAccessibilityStatementPage(); });
@@ -347,6 +348,29 @@ muse::Ret AppshellCommandsController::openAboutMusicXMLDialog()
     return muse::make_ok();
 }
 
+muse::Ret AppshellCommandsController::openDownloadDialog()
+{
+    async::Promise<Val> promise = interactive()->open("musescore://download/score");
+    promise.onResolve(this, [this](const Val& val) {
+        muse::io::path_t path(val.toString());
+        if (path.empty()) {
+            return;
+        }
+
+        openProjectScenario()->openProject(path)
+        .onResolve(this, [](const Ret& ret) {
+            if (!ret) {
+                LOGE() << ret.toString();
+            }
+        });
+    }).onReject(this, [](int code, const std::string& err) {
+        //! NOTE The user cancelled the dialog or the download failed; nothing to open
+        LOGD() << "download dialog closed (code " << code << "): " << err;
+    });
+
+    return muse::make_ok();
+}
+
 muse::Ret AppshellCommandsController::openOnlineHandbookPage()
 {
     std::string handbookUrl = configuration()->handbookUrl();
@@ -419,8 +443,8 @@ muse::Ret AppshellCommandsController::revertToFactorySettings()
         static constexpr bool NOTIFY_OTHER_INSTANCES = false;
         configuration()->revertToFactorySettings(KEEP_DEFAULT_SETTINGS, NOTIFY_ABOUT_CHANGES, NOTIFY_OTHER_INSTANCES);
 
-        std::string title = muse::trc("appshell", "Would you like to restart MuseScore Studio now?");
-        std::string question = muse::trc("appshell", "MuseScore Studio needs to be restarted for these changes to take effect.");
+        std::string title = muse::trc("appshell", "Would you like to restart Notera now?");
+        std::string question = muse::trc("appshell", "Notera needs to be restarted for these changes to take effect.");
 
         int restartBtn = int(IInteractive::Button::Apply);
         auto promise = interactive()->question(title, question,

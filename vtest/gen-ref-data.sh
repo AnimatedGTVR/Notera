@@ -20,7 +20,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 HERE="$(dirname ${BASH_SOURCE[0]})"
-MSCORE_BIN=build.debug/install/bin/mscore
+MSCORE_BIN=build.debug/install/bin/notera
 
 while [[ "$#" -gt 0 ]]; do
     case $1 in

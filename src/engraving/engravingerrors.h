@@ -92,7 +92,7 @@ inline muse::Ret make_ret(Err err, const muse::io::path_t& filePath = {})
                .arg(u"https://musescore.org/download#older-versions");
         break;
     case Err::FileTooNew:
-        text = muse::mtrc("engraving", "This file was saved using a newer version of MuseScore Studio. "
+        text = muse::mtrc("engraving", "This file was saved using a newer version of Notera. "
                                        "Please visit <a href=\"%1\">MuseScore.org</a> to obtain the latest version.")
                .arg(u"https://musescore.org");
         break;

@@ -34,6 +34,7 @@ static const std::vector<CommandInfo>& s_commandInfos()
         makeCommandInfo<QuitCommand>(),
         makeCommandInfo<RestartCommand>(),
         makeCommandInfo<FullScreenCommand>(),
+        makeCommandInfo<DownloadScoreCommand>(),
         makeCommandInfo<AboutMuseScoreCommand>(),
         makeCommandInfo<AboutQtCommand>(),
         makeCommandInfo<AboutMusicXmlCommand>(),

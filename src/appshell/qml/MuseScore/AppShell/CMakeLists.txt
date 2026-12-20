@@ -30,6 +30,8 @@ qt_add_qml_module(appshell_qml
         appmenumodel.h
         DevTools/Settings/settingslistmodel.cpp
         DevTools/Settings/settingslistmodel.h
+        downloadscoremodel.cpp
+        downloadscoremodel.h
         FirstLaunchSetup/firstlaunchsetupmodel.cpp
         FirstLaunchSetup/firstlaunchsetupmodel.h
         FirstLaunchSetup/themespagemodel.cpp
@@ -63,6 +65,7 @@ qt_add_qml_module(appshell_qml
         DevTools/MPE/ArticulationsProfileEditorView.qml
         DevTools/MuseSounds/MuseSoundsDevTools.qml
         DevTools/Settings/SettingsPage.qml
+        DownloadScoreDialog.qml
         FirstLaunchSetup/FirstLaunchSetupDialog.qml
         FirstLaunchSetup/Page.qml
         FirstLaunchSetup/PlaybackPage.qml

@@ -3,7 +3,7 @@
 echo "Package"
 trap 'echo Package failed; exit 1' ERR
 
-APP_NAME="MuseScore Studio"
+APP_NAME="Notera"
 VOL_NAME="MuseScore-Studio"
 DO_SIGN=false
 # Matched against the common names of the identities in the keychain.
@@ -99,10 +99,10 @@ notarize_file() {
 # Deploy
 ################################################################
 
-APP_PATH=applebuild/mscore.app
+APP_PATH=applebuild/notera.app
 
 echo "otool -L pre-macdeployqt"
-otool -L ${APP_PATH}/Contents/MacOS/mscore
+otool -L ${APP_PATH}/Contents/MacOS/notera
 
 echo "macdeployqt"
 # An array, so that an identity given by name rather than by hash does not
@@ -124,7 +124,7 @@ macdeployqt ${APP_PATH} \
     "${sign_args[@]}"
 
 echo "otool -L post-macdeployqt"
-otool -L ${APP_PATH}/Contents/MacOS/mscore
+otool -L ${APP_PATH}/Contents/MacOS/notera
 
 # Remove dSYM files
 echo "Remove dSYM files"

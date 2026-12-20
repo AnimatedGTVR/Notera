@@ -889,7 +889,7 @@ Promise<bool> OpenProjectScenario::showOpenFileError(const Ret& ret, const QStri
         message = muse::trc("project", "The link is invalid.");
         break;
     case Err::UntrustedOpenFileUrl:
-        message = muse::qtrc("project", "MuseScore Studio can’t open files from %1.").arg(source).toStdString();
+        message = muse::qtrc("project", "Notera can’t open files from %1.").arg(source).toStdString();
         break;
     case Err::OpenFileUnsupportedFormat:
         message = muse::trc("project", "The format of this file is not supported.");
@@ -1038,7 +1038,7 @@ Promise<bool> OpenProjectScenario::askIfUserAgreesToOpenProjectWithIncompatibleV
 void OpenProjectScenario::warnFileTooNew(const muse::io::path_t& filepath)
 {
     interactive()->error(muse::qtrc("project", "Cannot read file %1").arg(io::toNativeSeparators(filepath).toQString()).toStdString(),
-                         muse::mtrc("project", "This file was saved using a newer version of MuseScore Studio. "
+                         muse::mtrc("project", "This file was saved using a newer version of Notera. "
                                                "Please visit <a href=\"%1\">MuseScore.org</a> to obtain the latest version.")
                          .arg(u"https://musescore.org").toStdString());
 }
@@ -1047,7 +1047,7 @@ Promise<bool> OpenProjectScenario::askIfUserAgreesToOpenCorruptedProject(const S
 {
     std::string title = muse::mtrc("project", "File “%1” is corrupted").arg(projectName).toStdString();
     IInteractive::Text text;
-    text.text = muse::trc("project", "This file contains errors that could cause MuseScore Studio to malfunction.");
+    text.text = muse::trc("project", "This file contains errors that could cause Notera to malfunction.");
     text.detailedText = errorText;
 
     IInteractive::ButtonData openAnywayBtn(IInteractive::Button::CustomButton, muse::trc("project", "Open anyway"), true /*accent*/);
@@ -1091,7 +1091,7 @@ void OpenProjectScenario::warnProjectCannotBeOpened(const Ret& ret, const muse::
         break;
     case int(engraving::Err::FileOpenError):
         text.text = muse::trc("project",
-                              "This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.");
+                              "This file could not be opened. Please make sure that Notera has permission to read this file.");
         break;
     case int(engraving::Err::FileBadFormat):
         text.text = muse::trc("project", "This file is damaged or is not in a supported format.");
@@ -1118,7 +1118,7 @@ async::Promise<io::path_t> OpenProjectScenario::selectScoreOpeningFile() const
                          "*.ove *.scw *.bmw *.bww *.gtp *.gp3 *.gp4 *.gp5 *.gpx *.gp *.ptb *.mei *.mnx *.json *.tef *.mscx *.mscs *.mscz~";
 
     std::vector<std::string> filter { muse::trc("project", "All supported files") + " (" + allExt + ")",
-                                      muse::trc("project", "MuseScore files") + " (*.mscz)",
+                                      muse::trc("project", "Notera files") + " (*.mscz)",
                                       muse::trc("project", "MusicXML files") + " (*.mxl *.musicxml *.xml)",
                                       muse::trc("project", "MIDI files") + " (*.mid *.midi *.kar)",
                                       muse::trc("project", "MNX files [experimental]") + " (*.mnx *.json)",
@@ -1131,9 +1131,9 @@ async::Promise<io::path_t> OpenProjectScenario::selectScoreOpeningFile() const
                                       muse::trc("project", "Power Tab Editor files [experimental]") + " (*.ptb)",
                                       muse::trc("project", "MEI files") + " (*.mei)",
                                       muse::trc("project", "TablEdit files [experimental]") + " (*.tef)",
-                                      muse::trc("project", "Uncompressed MuseScore folders [experimental]") + " (*.mscx)",
-                                      muse::trc("project", "MuseScore developer files") + " (*.mscs)",
-                                      muse::trc("project", "MuseScore backup files") + " (*.mscz~)" };
+                                      muse::trc("project", "Uncompressed Notera folders [experimental]") + " (*.mscx)",
+                                      muse::trc("project", "Notera developer files") + " (*.mscs)",
+                                      muse::trc("project", "Notera backup files") + " (*.mscz~)" };
 
     muse::io::path_t defaultDir = configuration()->lastOpenedProjectsPath();
 
